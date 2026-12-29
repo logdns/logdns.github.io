@@ -1,0 +1,57 @@
+import { zh } from "./i18n.js";
+
+const downloads = [
+  ["Windows x64", "windows-x64-portable.zip","免安装 ZIP","Portable ZIP"],
+  ["Windows x64", "windows-x64-setup.exe","安装程序 EXE","Installer EXE"],
+  ["macOS Apple Silicon","macos-arm64.dmg","DMG","DMG"],
+  ["Linux x64","linux-x64.AppImage","AppImage","AppImage"],
+  ["Debian / Ubuntu x64","linux-x64.deb","DEB","DEB"],
+  ["Arch Linux x64","linux-x64.pkg.tar.gz","PKG.TAR.GZ","PKG.TAR.GZ"],
+  ["Android ARM64","android-arm64.apk","自签名 APK","Signed APK"],
+  ["iOS Simulator","ios-simulator.zip","仅模拟器 ZIP","Simulator ZIP only"],
+];
+export function NotesFeatures({t}) {
+  const items = t===zh ? [
+    ["随手写，随时找","在同一篇笔记里插入图片、清单、引用和表格。按文件夹、标签或置顶整理，也可以跨标题与正文搜索，再导出为 Markdown。"],
+    ["只在本机提醒","点铃铛设置一次性提醒，通知不展示笔记内容。Apple 设备可自选 Spotlight 标题索引。Linux 需保持运行，Android 提醒可能延迟。"],
+    ["自己决定如何同步","默认保存在设备上。可以连接 WebDAV、S3 或同步目录；iCloud Drive 使用文件夹，桌面端的 Google Drive、Dropbox 和 MEGA 需另配 rclone 或同步目录。"],
+  ] : [
+    ["Write and find","Mix photos, checklists, quotes and tables. Organize with folders, tags and pins, search across titles and text, or export to Markdown."],
+    ["Remind me here","One-time reminders stay on this device and hide note content. Spotlight title indexing is optional. Keep Linux running; Android delivery may be delayed."],
+    ["Choose your storage","Local by default. Connect WebDAV, S3 or a synced folder. Use an iCloud Drive folder, or set up rclone or a synced folder for Google Drive, Dropbox and MEGA on desktop."],
+  ];
+  return <section className="features">{items.map(([title,text])=><div key={title}><h2>{title}</h2><p>{text}</p></div>)}</section>;
+}
+
+export function NotesDownloads({t,p}) {
+  const cn=t===zh;
+  const base=p.links.repo+"/releases/download/"+p.version+"/";
+  return <section id="download">
+    <h2>{t.versions} · {p.version}</h2>
+    <p>{cn?"公开预览版。升级前请备份本机笔记，下载后核对 SHA-256。笔记和同步快照没有端到端加密。":"Public preview. Back up your notes and check SHA-256 before upgrading. Notes and snapshots are not end-to-end encrypted."}</p>
+    <div className="downloads">{downloads.map(([os,file,label,english])=>
+      <a key={file} href={base+"allnotes-"+p.version.slice(1)+"-"+file}><strong>{os}</strong><span>{cn?label:english} ↓</span></a>)}</div>
+    <div className="actions"><a href={base+"SHA256SUMS"}>SHA256SUMS</a><a href={base+"BUILD.txt"}>BUILD.txt</a>
+      <a href={p.links.repo+"/blob/"+p.version+"/docs/PACKAGES.md"}>{cn?"验证签名":"Check signatures"}</a>
+    </div>
+    <details open><summary>{cn?"macOS 首次打不开？两种解决方法":"macOS blocked first launch? Two options"}</summary>
+      {cn?<><p>仅适用于官方 DMG、校验通过且提示无法验证开发者的情况。当前使用临时签名，未经公证。把应用拖到「应用程序」并尝试启动一次。</p>
+      <ol><li>推荐：系统设置 → 隐私与安全性 → 安全性，找到 AllNotes，点「仍要打开」并确认。</li>
+      <li>旧版 macOS：在访达按住 Control 点击 AllNotes → 打开 → 再次确认打开。macOS 15 起请用第一种方式。</li></ol>
+      <p>提示恶意软件、文件损坏或校验不一致时请停止，不要关闭 Gatekeeper。</p></>:
+      <><p>Ad hoc signed, not notarized. Only proceed for an unidentified developer warning after verifying the official DMG. Drag to Applications and try opening once.</p>
+      <ol><li>In System Settings → Privacy &amp; Security, choose Open Anyway for AllNotes and confirm.</li><li>On older macOS versions, Control-click in Finder and choose Open twice. For macOS 15 and later, use the first method.</li></ol><p>Stop on malware, damage or hash warnings. Do not disable Gatekeeper.</p></>}
+    </details>
+    <details><summary>{cn?"Windows 免安装与手机升级注意事项":"Windows portable and mobile upgrades"}</summary>
+      <p>{cn?"ZIP 完整解压后运行 AllNotes.exe。数据仍在用户目录，两种版本请勿同时运行。Windows 自签名不等于系统信任，可能显示未知发布者。Windows 与 Linux 尚未实机验收。":"Unzip and launch AllNotes.exe. Data stays in your user profile. Do not run both versions at once. Windows self-signing is not system trust. Windows and Linux have not been tested on hardware."}</p>
+      <p>{cn?"Android 项目签名与旧调试包不兼容，卸载前请先备份并验证恢复。iOS 仅供 Xcode 模拟器，不是 iPhone 真机 IPA。":"The APK cannot upgrade an old debug build. Verify your backup before uninstalling. The iOS ZIP is for Xcode Simulator, not physical iPhones."}</p>
+    </details>
+  </section>;
+}
+export function NotesGallery({t,p}) {
+  return <section className="gallery">
+    <div className="section-line"><h2>{t.caption}</h2><a href={p.links.repo+"/blob/"+p.version+"/docs/GALLERY.md"}>{t.gallery} ↗</a></div>
+    <div>{[["dark","深色模式","Dark mode"],["reading","阅读","Reading"],["search","搜索","Search"],["android-list","Android 列表","Android list"],["note","iOS 编辑","iOS editor"],["android-reminder","Android 提醒","Android reminder"]].map(([file,cn,en],i)=>
+      <a key={file} href={"/assets/shots/"+file+".webp"}><img width={i<3?1260:360} height="800" loading="lazy" alt={t===zh?cn:en} src={"/assets/shots/"+file+".webp"}/></a>)}</div>
+  </section>;
+}

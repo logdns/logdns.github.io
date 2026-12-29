@@ -1,0 +1,114 @@
+[
+  {
+    "name": "imyemail",
+    "icon": "mail.svg",
+    "version": "v1.3.31",
+    "image": "/assets/shots/imyemail.webp",
+    "w": 1264,
+    "h": 950,
+    "description": "给自己的域名搭建邮箱，在浏览器里收发邮件、管理账号和过滤规则。",
+    "en": "Host email on your domain, manage accounts and set up filtering rules in a browser.",
+    "platform": "Docker · Linux",
+    "tagline": "可自建的开源邮箱系统",
+    "taglineEn": "A self-hosted email platform",
+    "stars": 4,
+    "links": {
+      "repo": "https://github.com/logdns/imyemail",
+      "site": "https://imy.email/",
+      "download": "https://github.com/logdns/imyemail/releases/latest"
+    }
+  },
+  {
+    "name": "newtofile",
+    "icon": "file.png",
+    "version": "v0.2.6",
+    "image": "/assets/shots/newtofile.png",
+    "w": 1640,
+    "h": 1480,
+    "description": "在 Finder 里右键新建文档，从纯文本、Markdown 到常用 Office 模板。",
+    "en": "Create text, Markdown and Office documents straight from the Finder context menu.",
+    "platform": "macOS",
+    "tagline": "随处新建文件（macOS）",
+    "taglineEn": "New files anywhere, on macOS",
+    "stars": 0,
+    "links": {
+      "repo": "https://github.com/logdns/newtofile",
+      "site": "https://www.xinai.de/",
+      "download": "https://github.com/logdns/newtofile/releases/latest"
+    }
+  },
+  {
+    "name": "Win-XinAi-De-Tools",
+    "icon": "tools.svg",
+    "version": "v1.13.0",
+    "image": "/assets/shots/winxinai.png",
+    "w": 1028,
+    "h": 749,
+    "description": "查看端口，管理防火墙、网络和共享目录，临时开个文件服务器。",
+    "en": "Inspect ports, manage firewall rules and shares, or serve a folder over HTTP.",
+    "platform": "Windows",
+    "tagline": "原生 Windows 网络工具箱",
+    "taglineEn": "A native Windows network toolkit",
+    "stars": 1,
+    "links": {
+      "repo": "https://github.com/logdns/Win-XinAi-De-Tools",
+      "download": "https://github.com/logdns/Win-XinAi-De-Tools/releases/latest"
+    }
+  },
+  {
+    "name": "AllNotes",
+    "icon": "notes.png",
+    "version": "v0.2.1",
+    "image": "/assets/shots/desktop.webp",
+    "w": 1260,
+    "h": 800,
+    "description": "一款不用注册的原生备忘录。离线写图文、列清单、设提醒，需要时再同步。",
+    "en": "Write rich notes, make lists and set reminders offline. Sync only if you choose. No account required.",
+    "platform": "macOS · Windows · Linux · Android · iOS Simulator",
+    "tagline": "本地优先的跨平台原生备忘录",
+    "taglineEn": "Local-first native notes across devices",
+    "stars": 0,
+    "links": {
+      "repo": "https://github.com/logdns/AllNotes",
+      "download": "https://github.com/logdns/AllNotes/releases/tag/v0.2.1"
+    }
+  },
+  {
+    "name": "downmygo",
+    "icon": "download.svg",
+    "version": "v1.7.0",
+    "image": "/assets/shots/downmygo.png",
+    "w": 2240,
+    "h": 1440,
+    "description": "用同一个下载队列管理网页文件、种子和媒体任务，支持浏览器扩展。",
+    "en": "Manage web downloads, torrents and media jobs in a single queue with browser integration.",
+    "platform": "macOS · Windows · Linux",
+    "tagline": "下载，即刻启程",
+    "taglineEn": "Downloads, on the go",
+    "stars": 0,
+    "links": {
+      "repo": "https://github.com/logdns/downmygo",
+      "site": "https://2sb.org/downmygo/",
+      "download": "https://github.com/logdns/downmygo/releases/latest"
+    }
+  },
+  {
+    "name": "Velarouter",
+    "icon": "remote.svg",
+    "version": "v0.1.4",
+    "image": "/assets/shots/velarouter.png",
+    "w": 1100,
+    "h": 522,
+    "description": "用联机码连接另一台电脑。局域网内直接连接，远程操作不必注册账户。",
+    "en": "Connect two computers using a pairing code. Direct LAN access, without an account.",
+    "platform": "Remote Desktop",
+    "tagline": "局域网优先的加密远程桌面",
+    "taglineEn": "A LAN-first encrypted remote desktop",
+    "stars": 0,
+    "links": {
+      "repo": "https://github.com/logdns/Velarouter",
+      "site": "https://2sb.org/Velarouter/",
+      "download": "https://github.com/logdns/Velarouter/releases/latest"
+    }
+  }
+]

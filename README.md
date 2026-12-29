@@ -1,96 +1,15 @@
-# logdns.github.io
+# 小沨网络
 
-个人项目站：https://2sb.org/
+[2sb.org](https://2sb.org/) · [Packages](https://2sb.org/packages/) · [AllNotes](https://2sb.org/allnotes/) · [Buy Me a Coffee](https://buymeacoffee.com/logdns)
 
-React + [Arco Design](https://arco.design/)，Vite 构建。项目卡片上的版本、星标、最近更新时间直接从 GitHub 读取，不用手改。
+独立软件作品与下载。首页按编辑顺序展示 imyemail、newtofile、Win-XinAi-De-Tools、AllNotes、downmygo 和 Velarouter。各项目授权以对应仓库为准。
 
-## 本地开发
+## 开发与发布
 
-```sh
-npm install
-npm run dev          # http://localhost:5173
-npm run build        # 产物在 dist/
-npm run preview      # 预览 dist/
-```
+Node.js 22.13+、React 18、Vite 8。执行 `npm ci`、`npm run dev` 本地开发；`npm run build` 生成多页 HTML、站点地图及 GitHub 快照并校验链接；`npm run preview` 检查静态站点。
 
-## 加一个项目
-
-只有一步：在 [`public/projects.json`](public/projects.json) 里加一条。
-
-```json
-{
-  "name": "my-project",
-  "tagline": "一句话中文介绍",
-  "taglineEn": "One line in English",
-  "description": "两三句说明它解决什么问题、有什么特点。",
-  "image": "/assets/shots/my-project.png",
-  "language": "Go",
-  "license": "MIT",
-  "version": "v1.0.0",
-  "stars": 0,
-  "tags": ["cli", "self-hosted"],
-  "links": {
-    "repo": "https://github.com/logdns/my-project",
-    "site": "https://example.com/",
-    "download": "https://github.com/logdns/my-project/releases/latest"
-  }
-}
-```
-
-- `name` 必须和 GitHub 仓库名一致，版本与星标靠它去查。
-- `image` 放 `public/assets/shots/`，建议 16:9 或 4:3、宽 1200 以上、小于 500 KB。
-- `version` / `stars` 只是没有网络时的兜底，页面上显示的是 GitHub 的实时值。
-- `links.site` 和 `links.download` 可以省略，卡片上就不出现对应按钮。
-- 数组顺序就是显示顺序，想置顶就放前面。
-
-## 数据从哪来
-
-| 来源 | 何时用 |
-|---|---|
-| 浏览器缓存（`localStorage`，6 小时） | 回访，不发请求 |
-| `public/state.json`（构建时写入） | 首次访问，或 API 限流时 |
-| GitHub API（`/users/logdns/repos` + 每个项目的 `/releases/latest`） | 缓存过期时刷新 |
-
-`npm run build` 会先跑 `scripts/snapshot.mjs`，用构建机的 GitHub 令牌把当前状态写进 `public/state.json`。CI 每天 03:00 重新构建一次，所以**项目发新版后，最迟到第二天首页就会显示新版本号和「新版本」标记**；访客打开页面时也会顺带刷新一次。
-
-API 挂了或限流时，页面照常显示 `projects.json` 里的兜底值，只在顶部提示一行。
-
-## 主题与语言
-
-- 右上角切换浅色 / 深色 / 跟随系统（Arco 的 `arco-theme`），记在 localStorage。
-- 中英文切换，默认中文。
-
-## 部署
-
-`.github/workflows/deploy.yml`：推送到 `main`、每天 03:00、或手动触发 → `npm ci && npm run build` → 发布 `dist/` 到 Pages。
-
-仓库 Settings → Pages → Source 选 **GitHub Actions**。
-
-自定义域名 `2sb.org` 在仓库 Settings → Pages → Custom domain 里，`public/CNAME` 也会复制进产物。DNS 在 Cloudflare：
-
-| 类型 | 名称 | 值 |
-|---|---|---|
-| A | `@` | `185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153`、`8001::153`、`8002::153`、`8003::153` |
-| CNAME | `www` | `logdns.github.io` |
-
-先设成 DNS only，证书签好后再考虑开代理。
-
-## 结构
-
-```
-index.html          Vite 入口
-src/
-  main.jsx          React 挂载，引入 Arco 样式
-  App.jsx           页面：导航、hero、项目、关于、页脚
-  github.js         实时状态：缓存 → state.json → API
-  i18n.js           中英文文案与相对时间
-  styles.css        版式与截图框（Arco 组件之上的少量样式）
-public/
-  projects.json     项目列表 —— 加项目只改这里
-  state.json        构建时写入的版本与更新时间
-  assets/           图标与项目截图
-  404.html          404 页
-  CNAME             自定义域名
-scripts/snapshot.mjs 构建时抓取 GitHub 状态
-```
+- 维护 [src/projects.json](src/projects.json)：顺序即展示顺序。截图放 public/assets/shots，提供真实宽高、双语说明及可用的兜底版本。imyemail 使用其主页中的产品示意图。
+- 每个项目有独立静态页面。AllNotes 使用 /allnotes/，兼容 /AllNotes/ 和 /packages/allnotes/，不覆盖其他仓库已托管的项目站点。更新 AllNotes 时，同步核对版本、文件命名、签名和平台边界。
+- [scripts/snapshot.mjs](scripts/snapshot.mjs) 仅查询目录中的公开项目。GitHub 限流时仍生成网站。浏览器只在 Packages 手动刷新时向 GitHub 请求更新；语言和外观偏好留在本机。静态内容与下载不依赖脚本执行。
+- GitHub Pages 在推送 main、每天 UTC 03:00 或手动触发 Actions 时发布 dist/。不要将 GitHub 令牌写入客户端、静态文件或日志。
+- 首页原创海岸插画提供日夜两种模式，站点没有引用第三方字体或支付脚本。项目展示参考 [Simplefolio](https://github.com/cobiwave/simplefolio) 和 [Portfolio Template](https://github.com/nisarhassan12/portfolio-template) 的简洁布局与无障碍导航，软件页参考 [Notes](https://github.com/nuttyartist/notes) 的产品截图和下载分区。

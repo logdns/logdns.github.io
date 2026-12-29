@@ -1,11 +1,9 @@
-import React from "react";
-import { createRoot } from "react-dom/client";
-import "@arco-design/web-react/dist/css/arco.css";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./styles.css";
 import App from "./App.jsx";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+const root = document.getElementById("root");
+const state = document.getElementById("snapshot");
+const app = <App path={location.pathname} snapshot={state ? JSON.parse(state.textContent) : {}} />;
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

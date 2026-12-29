@@ -1,72 +1,51 @@
-// Writes public/state.json: the versions and update times of every
-// project, taken from the GitHub API at build time.
-//
-// The site reads this first, so a visitor sees the state of the projects
-// without waiting on the API (and without its rate limit). The browser
-// then refreshes it in the background when the file is old.
-//
-//   GITHUB_TOKEN=… node scripts/snapshot.mjs
-//
-// Without a token the API allows 60 calls an hour, which is enough for
-// this script and a few visitors. CI passes the repository's token.
+// Render static, navigable HTML for Pages, including direct package URLs.
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { createServer } from "vite";
+import { createElement } from "react";
+import { renderToString } from "react-dom/server";
+import { catalog, homeTitle, refreshProject } from "../src/catalog.js";
 
-import { readFile, writeFile } from "node:fs/promises";
-
-const OWNER = "logdns";
-const API = "https://api.github.com";
-
-async function main() {
-  const projects = JSON.parse(await readFile(new URL("../public/projects.json", import.meta.url)));
-  if (!Array.isArray(projects) || projects.length === 0) {
-    throw new Error("public/projects.json holds no projects");
+const headers = { Accept: "application/vnd.github+json" };
+if (process.env.GITHUB_TOKEN) headers.Authorization = "Bearer " + process.env.GITHUB_TOKEN;
+const snapshot = {};
+await Promise.all(catalog.map(async project => {
+  try {
+    snapshot[project.name] = await refreshProject(project, headers);
+  } catch (e) {
+    console.warn(project.name + ": using checked-in version (" + e.message + ")");
   }
-
-  const headers = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "logdns-site",
-  };
-  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
-  if (token) headers.Authorization = `Bearer ${token}`;
-
-  const get = async (path) => {
-    const response = await fetch(API + path, { headers });
-    if (!response.ok) throw new Error(`${path} answered ${response.status}`);
-    return response.json();
-  };
-
-  const repos = await get(`/users/${OWNER}/repos?per_page=100&sort=updated`);
-  const byName = {};
-  for (const repo of Array.isArray(repos) ? repos : []) {
-    byName[repo.name] = {
-      stars: repo.stargazers_count || 0,
-      pushedAt: repo.pushed_at || "",
-      homepage: repo.homepage || "",
-      archived: Boolean(repo.archived),
-    };
-  }
-
-  for (const project of projects) {
-    const name = project.name;
-    if (!byName[name]) byName[name] = {};
-    try {
-      const release = await get(`/repos/${OWNER}/${name}/releases/latest`);
-      byName[name].version = release.tag_name || "";
-      byName[name].publishedAt = release.published_at || "";
-    } catch (error) {
-      // A project without a release simply keeps the version in
-      // projects.json.
+}));
+await writeFile("dist/state.json", JSON.stringify({ at: Date.now(), projects: snapshot }));
+await writeFile("dist/projects.json", JSON.stringify(catalog));
+const template = await readFile("dist/index.html", "utf8");
+const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: "custom" });
+try {
+  const { default: App } = await server.ssrLoadModule("/src/App.jsx");
+  const pages = [{ path: "/", title: homeTitle }, { path: "/packages/", title: "软件下载 · Packages · 小沨网络" },
+    ...catalog.map(p => ({ path: p.path, title: p.name + " · " + p.tagline + " · 小沨网络", p }))];
+  for (const { path, title, p } of pages) {
+    const body = renderToString(createElement(App, { path, snapshot }));
+    const data = JSON.stringify(snapshot).replaceAll("<", "\\u003c");
+    const html = template.replaceAll(homeTitle, title)
+      .replace('</head>', '<meta property="og:url" content="https://2sb.org' + path + '"><meta property="og:description" content="' + (p?.description || '小沨网络 · 技术、生活与跨境实践') + '"></head>')
+      .replace('rel="canonical" href="https://2sb.org/"', 'rel="canonical" href="https://2sb.org' + path + '"')
+      .replace(/<meta name="description"[^>]*>/, tag => p ? '<meta name="description" content="' + p.description + '">' : tag)
+      .replace("https://2sb.org/assets/coast-day.webp", p ? "https://2sb.org" + p.image : "https://2sb.org/assets/coast-day.webp")
+      .replace('<div id="root"></div>', () => '<div id="root">' + body + '</div><script id="snapshot" type="application/json">' + data + '</script>');
+    if (!html.includes("<main") || !html.includes("<h1")) throw new Error("Missing content: " + path);
+    await mkdir("dist" + path, { recursive: true });
+    await writeFile("dist" + path + "index.html", html);
+    // Preserve direct links embedded in the 0.2.1 binaries and historical links.
+    if (path === "/allnotes/") {
+      for (const alias of ["packages/allnotes", "AllNotes"]) {
+        await mkdir("dist/" + alias, { recursive: true });
+        await writeFile("dist/" + alias + "/index.html", html);
+      }
     }
   }
-
-  const body = { at: Date.now(), projects: byName };
-  const out = new URL("../public/state.json", import.meta.url);
-  await writeFile(out, JSON.stringify(body, null, 2) + "\n", "utf8");
-  const names = Object.keys(byName).length;
-  console.log(`state.json: ${names} repositories`);
+  await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+    pages.map(({path}) => "<url><loc>https://2sb.org" + path + "</loc></url>").join("\n") + "</urlset>\n");
+  console.log("Rendered", pages.length, "public pages");
+} finally {
+  await server.close();
 }
-
-main().catch((error) => {
-  // A build must not fail because GitHub was busy: the site falls back to
-  // what projects.json says, and to the browser's own cache.
-  console.warn("snapshot skipped:", error.message);
-});
