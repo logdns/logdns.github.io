@@ -1,5 +1,5 @@
 export const zh = {
-  brand:"小沨网络", skip:"跳到正文", projects:"项目", packages:"软件下载", about:"关于", all:"所有软件",
+  brand:"小沨网络", home:"首页", navigation:"主导航", blog:"心爱的", skip:"跳到正文", projects:"项目", packages:"软件下载", about:"关于", all:"所有软件",
   headline:"在折腾里，记录世界。", sub:"技术、生活与跨境实践，持续更新。",
   selected:"精选项目", details:"了解详情", source:"源码", site:"官网", download:"下载", theme:"外观",
   system:"跟随系统", light:"浅色", dark:"深色", language:"切换至英文",
@@ -9,7 +9,7 @@ export const zh = {
   caption:"界面预览", mock:"邮箱界面示意图", back:"全部项目", updated:"更新于", gallery:"查看完整图库",
 };
 export const en = {
-  brand:"Xiaofeng", skip:"Skip to content", projects:"Projects", packages:"Downloads", about:"About", all:"All software",
+  brand:"Xiaofeng", home:"Home", navigation:"Main", blog:"Xinai", skip:"Skip to content", projects:"Projects", packages:"Downloads", about:"About", all:"All software",
   headline:"A world of tinkering.", sub:"Notes on technology, everyday life and working across borders.",
   selected:"Selected projects", details:"Explore", source:"Source", site:"Website", download:"Download", theme:"Theme",
   system:"System", light:"Light", dark:"Dark", language:"Switch to Chinese",

@@ -10,18 +10,24 @@ export const downloads = [
   ["Android ARM64","android-arm64.apk","自签名 APK","Signed APK"],
   ["iOS Simulator","ios-simulator.zip","仅模拟器 ZIP","Simulator ZIP only"],
 ];
-export const catalog = projects.map(project => ({
-  ...project,
-  path: project.name === "AllNotes" ? "/allnotes/" : "/packages/" + project.name.toLowerCase() + "/",
-}));
+// Don't shadow the independent sites served by other GitHub Pages repositories.
+export const catalog = projects.map(project => {
+  const slug = "/" + project.name.toLowerCase() + "/";
+  const directory = "/packages" + slug;
+  const path = project.links.site ? directory : slug;
+  const aliases = new Set([directory, "/packages/" + project.name + "/"]);
+  if (!project.links.site) aliases.add("/" + project.name + "/");
+  aliases.delete(path);
+  return { ...project, path, aliases: [...aliases] };
+});
 export const homeTitle = "小沨网络-在折腾里，记录世界技术，生活与跨境实践，一个持续更新！";
 export const support = "https://buymeacoffee.com/logdns";
+export const blog = "https://www.xinai.de/";
 export const github = "https://github.com/logdns";
 
 export function pageFor(path) {
   const page = path.replace(/(index\.html)?\/?$/, "").toLowerCase();
-  const canonical = page === "/packages/allnotes" ? "/allnotes" : page;
-  const project = catalog.find(item => item.path === canonical + "/");
+  const project = catalog.find(item => [item.path, ...item.aliases].some(route => route.toLowerCase() === page + "/"));
   return { project, packages: page === "/packages", home: !page };
 }
 

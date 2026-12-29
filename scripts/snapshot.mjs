@@ -33,14 +33,9 @@ try {
       .replace("https://2sb.org/assets/coast-day.webp", p ? "https://2sb.org" + p.image : "https://2sb.org/assets/coast-day.webp")
       .replace('<div id="root"></div>', () => '<div id="root">' + body + '</div><script id="snapshot" type="application/json">' + data + '</script>');
     if (!html.includes("<main") || !html.includes("<h1")) throw new Error("Missing content: " + path);
-    await mkdir("dist" + path, { recursive: true });
-    await writeFile("dist" + path + "index.html", html);
-    // Preserve direct links embedded in the 0.2.1 binaries and historical links.
-    if (path === "/allnotes/") {
-      for (const alias of ["packages/allnotes", "AllNotes"]) {
-        await mkdir("dist/" + alias, { recursive: true });
-        await writeFile("dist/" + alias + "/index.html", html);
-      }
+    for (const route of [path, ...(p?.aliases || [])]) {
+      await mkdir("dist" + route, { recursive: true });
+      await writeFile("dist" + route + "index.html", html);
     }
   }
   await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

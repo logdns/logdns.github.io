@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { catalog, pageFor, github, support, refreshProject } from "./catalog.js";
+import { catalog, pageFor, github, blog, support, refreshProject } from "./catalog.js";
 import { zh, en } from "./i18n.js";
 import { NotesDownloads, NotesGallery, NotesFeatures } from "./Notes.jsx";
 
@@ -29,11 +29,11 @@ function Header({t, settings, update, page}) {
   const theme = settings.theme;
   return <header className="wrap top">
     <a className="brand" href="/"><img src="/assets/favicon.svg" width="40" height="40" alt=""/>{t.brand}</a>
-    <nav aria-label={t.brand}>
+    <nav aria-label={t.navigation}>
+      <a href="/" aria-current={page.home ? "page" : undefined}>{t.home}</a>
       <a href="/#projects">{t.projects}</a>
-      <a href="/allnotes/" aria-current={page.project?.name==="AllNotes"?"page":undefined}>AllNotes</a>
-      <a href="/packages/" aria-current={page.packages ? "page" : undefined}>Packages</a>
       <a href="/#about">{t.about}</a>
+      <a href={blog}>{t.blog} <Icon name="out"/></a>
       <a href={github}>GitHub <Icon name="out"/></a>
     </nav>
     <div className="controls">
@@ -43,7 +43,6 @@ function Header({t, settings, update, page}) {
         </select>
       </label>
       <button aria-label={t.language} onClick={() => update("lang", t===zh?"en":"zh")}>{t===zh?"EN":"中文"}</button>
-      <Coffee/>
     </div>
   </header>;
 }
@@ -59,14 +58,14 @@ function Home({t, projects, theme}) {
     <section className="wrap showcase" id="projects">
       <div className="section-line"><h2>{t.selected}</h2><a href="/packages/">{t.packages} <Icon name="arrow"/></a></div>
       <div className="grid">{projects.map((p,i) => <article key={p.name}>
-        <a className="project" href={p.path}>
+        <a className="project" href={p.links.site || p.path} aria-label={p.name}>
           <div className={"preview art-"+i}>
             <img src={p.image} width={p.w} height={p.h} alt={p.name+" · "+(i===0?t.mock:t.caption)} loading={i>=3?"lazy":undefined}/>
           </div>
-          <div className="name"><Logo p={p}/><h3>{p.name}</h3><Icon name="out"/></div>
+          <div className="name"><Logo p={p}/><h3>{p.name}</h3><Icon name={p.links.site?"out":"arrow"}/></div>
         </a>
         <p>{t===zh?p.description:p.en}</p>
-        <div className="meta"><Version p={p}/><a href={p.links.repo}>{t.source}</a><a href={p.name==="AllNotes"?p.path+"#download":p.links.download}>{t.download}</a></div>
+        <div className="meta"><Version p={p}/><a href={p.links.repo} aria-label={t.source+" · "+p.name}>{t.source}</a><a href={p.name==="AllNotes"?p.path+"#download":p.links.download} aria-label={t.download+" · "+p.name}>{t.download}</a></div>
       </article>)}</div>
     </section>
     <section id="about">
@@ -79,7 +78,7 @@ function Home({t, projects, theme}) {
 }
 function Packages({projects,t,onRefresh,message}) {
   return <div className="wrap inside">
-    <div className="section-line"><h1 id="content" tabIndex="-1">Packages</h1>
+    <div className="section-line"><h1 id="content" tabIndex="-1">{t.packages}</h1>
       <button className="refresh" onClick={onRefresh} disabled={message==="loading"}><Icon name="refresh"/>{t.refresh}</button>
     </div>
     <div role="status">{t[message]}</div>
@@ -92,7 +91,7 @@ function Packages({projects,t,onRefresh,message}) {
 function Product({p,t}) {
   const notes = p.name==="AllNotes";
   return <div className="wrap inside product">
-    <a className="back" href="/packages/">← Packages</a>
+    <a className="back" href="/#projects">← {t.back}</a>
     <div className="product-head">
       <Logo p={p}/>
       <div><h1 id="content" tabIndex="-1">{p.name}</h1>
@@ -154,6 +153,7 @@ export default function App({ path, snapshot }) {
       <Packages projects={projects} t={t} onRefresh={refresh} message={message}/>}
     </main>
     <footer className="wrap"><span>© {new Date().getUTCFullYear()} {t.brand}</span>
+      <a href="/packages/" aria-current={page.packages ? "page" : undefined}>{t.packages}</a>
       <a href={github}>GitHub</a><a href={support}>Buy Me a Coffee</a>
     </footer>
   </div>;
