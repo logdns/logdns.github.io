@@ -4,11 +4,11 @@ import { downloads } from "./catalog.js";
 
 export function NotesFeatures({t}) {
   const items = t===zh ? [
-    ["随手写，随时找","在同一篇笔记里插入图片、清单、引用和表格。按文件夹、标签或置顶整理，也可以跨标题与正文搜索，再导出为 Markdown。"],
+    ["随手写，随时找","在同一篇笔记里插入图片、清单、引用和表格。按文件夹、标签或搜索结果批量置顶、移动和删除，也能在「最近删除」中批量恢复。"],
     ["只在本机提醒","点铃铛设置一次性提醒，通知不展示笔记内容。Apple 设备可自选 Spotlight 标题索引。Linux 需保持运行，Android 提醒可能延迟。"],
     ["自己决定如何同步","默认保存在设备上。可以连接 WebDAV、S3 或同步目录；iCloud Drive 使用文件夹，桌面端的 Google Drive、Dropbox 和 MEGA 需另配 rclone 或同步目录。"],
   ] : [
-    ["Write and find","Mix photos, checklists, quotes and tables. Organize with folders, tags and pins, search across titles and text, or export to Markdown."],
+    ["Write and find","Mix photos, checklists, quotes and tables. Select notes by folder, tag or search result to pin, move, delete or restore them in batches."],
     ["Remind me here","One-time reminders stay on this device and hide note content. Spotlight title indexing is optional. Keep Linux running; Android delivery may be delayed."],
     ["Choose your storage","Local by default. Connect WebDAV, S3 or a synced folder. Use an iCloud Drive folder, or set up rclone or a synced folder for Google Drive, Dropbox and MEGA on desktop."],
   ];
@@ -28,7 +28,7 @@ export function NotesDownloads({t,p}) {
     </div>
     <details>
       <summary>{cn?"桌面端怎样设置启动、最小化和关闭窗口？":"How do I manage startup, minimize and close?"}</summary>
-      <p>{cn?"在「设置 → 启动与窗口」开启登录自动启动，可再选「自动启动时最小化」。手动打开仍显示主窗口。按 ⌘ / Ctrl + M 最小化、W 关闭窗口、Q 退出。macOS 默认关窗后点 Dock 图标恢复。Windows 和 Linux 默认关窗退出，开启「关闭窗口后继续运行」则收至托盘，没有托盘时改为最小化。":"In Settings, enable Start at login and optionally minimize on login. Manual launches still show the window. Use ⌘ / Ctrl with M to minimize, W to close or Q to quit. On macOS, reopen from the Dock after closing. Windows and Linux quit on close by default. Enable Keep running after close to use the tray, or minimize if no tray is available."}</p>
+      <p>{cn?"在「设置 → 通用 → 启动与窗口」开启登录自动启动，可再选「自动启动时最小化」。手动打开仍显示主窗口。按 ⌘ / Ctrl + M 最小化、W 关闭窗口、Q 退出。macOS 默认关窗后点 Dock 图标恢复。Windows 和 Linux 默认关窗退出，开启「关闭窗口后继续运行」则收至托盘，没有托盘时改为最小化。":"In Settings → General, enable Start at login and optionally minimize on login. Manual launches still show the window. Use ⌘ / Ctrl with M to minimize, W to close or Q to quit. On macOS, reopen from the Dock after closing. Windows and Linux quit on close by default. Enable Keep running after close to use the tray, or minimize if no tray is available."}</p>
       <img src="/assets/shots/preferences.webp" width="1260" height="800" loading="lazy" alt={cn?"检查更新与开机自动启动设置":"Update and login preferences"}/>
     </details>
     <details open><summary>{cn?"macOS 首次打不开？两种解决方法":"macOS blocked first launch? Two options"}</summary>
@@ -40,7 +40,7 @@ export function NotesDownloads({t,p}) {
       <ol><li>In System Settings → Privacy &amp; Security, choose Open Anyway for AllNotes and confirm.</li><li>On older macOS versions, Control-click in Finder and choose Open twice. For macOS 15 and later, use the first method.</li></ol><p>Stop on malware, damage or hash warnings. Do not disable Gatekeeper.</p></>}
     </details>
     <details><summary>{cn?"Windows 免安装与手机升级注意事项":"Windows portable and mobile upgrades"}</summary>
-      <p>{cn?"ZIP 完整解压后运行 AllNotes.exe。数据仍在用户目录，两种版本请勿同时运行。Windows 自签名不等于系统信任，可能显示未知发布者。Windows 与 Linux 尚未实机验收。":"Unzip and launch AllNotes.exe. Data stays in your user profile. Do not run both versions at once. Windows self-signing is not system trust. Windows and Linux have not been tested on hardware."}</p>
+      <p>{cn?"ZIP 完整解压后运行 AllNotes.exe。数据仍在用户目录，两种版本请勿同时运行。Windows 自签名不等于系统信任，可能显示未知发布者。Windows 与 Linux 已在 GitHub Actions 托管环境测试界面，尚未实机验收。":"Unzip and launch AllNotes.exe. Data stays in your user profile. Do not run both versions at once. Windows self-signing is not system trust. Windows and Linux UI tests use GitHub-hosted runners, not physical PCs."}</p>
       <p>{cn?"Android 项目签名与旧调试包不兼容，卸载前请先备份并验证恢复。iOS 仅供 Xcode 模拟器，不是 iPhone 真机 IPA。":"The APK cannot upgrade an old debug build. Verify your backup before uninstalling. The iOS ZIP is for Xcode Simulator, not physical iPhones."}</p>
     </details>
   </section>;
@@ -48,7 +48,7 @@ export function NotesDownloads({t,p}) {
 export function NotesGallery({t,p}) {
   return <section className="gallery">
     <div className="section-line"><h2>{t.caption}</h2><a href={p.links.repo+"/blob/"+p.version+"/docs/GALLERY.md"}>{t.gallery} ↗</a></div>
-    <div>{[["dark","深色模式","Dark mode"],["reading","阅读","Reading"],["search","搜索","Search"],["android-list","Android 列表","Android list"],["note","iOS 编辑","iOS editor"],["android-reminder","Android 提醒","Android reminder"]].map(([file,cn,en],i)=>
+    <div>{[["dark","深色模式","Dark mode"],["reading","阅读","Reading"],["selection","批量管理","Manage multiple notes"],["android-list","Android 列表","Android list"],["note","iOS 编辑","iOS editor"],["android-reminder","Android 提醒","Android reminder"]].map(([file,cn,en],i)=>
       <a key={file} href={"/assets/shots/"+file+".webp"}><img width={i<3?1260:360} height="800" loading="lazy" alt={t===zh?cn:en} src={"/assets/shots/"+file+".webp"}/></a>)}</div>
   </section>;
 }
