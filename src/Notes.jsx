@@ -1,15 +1,7 @@
 import { zh } from "./i18n.js";
 
-const downloads = [
-  ["Windows x64", "windows-x64-portable.zip","免安装 ZIP","Portable ZIP"],
-  ["Windows x64", "windows-x64-setup.exe","安装程序 EXE","Installer EXE"],
-  ["macOS Apple Silicon","macos-arm64.dmg","DMG","DMG"],
-  ["Linux x64","linux-x64.AppImage","AppImage","AppImage"],
-  ["Debian / Ubuntu x64","linux-x64.deb","DEB","DEB"],
-  ["Arch Linux x64","linux-x64.pkg.tar.gz","PKG.TAR.GZ","PKG.TAR.GZ"],
-  ["Android ARM64","android-arm64.apk","自签名 APK","Signed APK"],
-  ["iOS Simulator","ios-simulator.zip","仅模拟器 ZIP","Simulator ZIP only"],
-];
+import { downloads } from "./catalog.js";
+
 export function NotesFeatures({t}) {
   const items = t===zh ? [
     ["随手写，随时找","在同一篇笔记里插入图片、清单、引用和表格。按文件夹、标签或置顶整理，也可以跨标题与正文搜索，再导出为 Markdown。"],
@@ -28,12 +20,17 @@ export function NotesDownloads({t,p}) {
   const base=p.links.repo+"/releases/download/"+p.version+"/";
   return <section id="download">
     <h2>{t.versions} · {p.version}</h2>
-    <p>{cn?"公开预览版。升级前请备份本机笔记，下载后核对 SHA-256。笔记和同步快照没有端到端加密。":"Public preview. Back up your notes and check SHA-256 before upgrading. Notes and snapshots are not end-to-end encrypted."}</p>
+    <p>{cn?"从 0.2.1 升级请先手动下载。自 0.3.0 起，可在「设置 → 检查更新」下载并校验新版，保存后手动安装。升级前请备份笔记；同步快照没有端到端加密。":"Upgrading from 0.2.1? Download manually once. From 0.3.0, Settings → Check for updates downloads and verifies new packages. Install manually. Back up first; snapshots are not end-to-end encrypted."}</p>
     <div className="downloads">{downloads.map(([os,file,label,english])=>
       <a key={file} href={base+"allnotes-"+p.version.slice(1)+"-"+file}><strong>{os}</strong><span>{cn?label:english} ↓</span></a>)}</div>
     <div className="actions"><a href={base+"SHA256SUMS"}>SHA256SUMS</a><a href={base+"BUILD.txt"}>BUILD.txt</a>
       <a href={p.links.repo+"/blob/"+p.version+"/docs/PACKAGES.md"}>{cn?"验证签名":"Check signatures"}</a>
     </div>
+    <details>
+      <summary>{cn?"桌面端如何开启开机启动和最小化？":"How do I start at login or minimize the window?"}</summary>
+      <p>{cn?"在「设置 → 启动与窗口」开启登录自动启动，可再选「自动启动时最小化」。手动打开仍显示主窗口。桌面端按 ⌘ / Ctrl + M 随时最小化。":"In Settings, enable Start at login and optionally minimize on login. Manual launches still show the window. Press ⌘ / Ctrl + M to minimize."}</p>
+      <img src="/assets/shots/preferences.webp" width="1260" height="800" loading="lazy" alt={cn?"检查更新与开机自动启动设置":"Update and login preferences"}/>
+    </details>
     <details open><summary>{cn?"macOS 首次打不开？两种解决方法":"macOS blocked first launch? Two options"}</summary>
       {cn?<><p>仅适用于官方 DMG、校验通过且提示无法验证开发者的情况。当前使用临时签名，未经公证。把应用拖到「应用程序」并尝试启动一次。</p>
       <ol><li>推荐：系统设置 → 隐私与安全性 → 安全性，找到 AllNotes，点「仍要打开」并确认。</li>

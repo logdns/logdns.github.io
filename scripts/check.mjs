@@ -18,6 +18,7 @@ for (const path of ["/", "/packages/", ...catalog.map(p=>p.path), "/packages/all
     assert.equal(pageFor(path.slice(0,-1)).project.name,"AllNotes");
     assert.ok(html.includes('rel="canonical" href="https://2sb.org/allnotes/"'));
     assert.ok(html.includes("iOS Simulator") && html.includes("WebDAV"));
+    assert.ok(html.includes("检查更新") && html.includes("MIT License") && html.includes("自动启动时最小化"));
     assert.equal(new Set(html.match(/https:\/\/github.com\/logdns\/AllNotes\/releases\/download\/[^"]+/g)).size,10);
   }
 }

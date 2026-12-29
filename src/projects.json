@@ -58,19 +58,19 @@
   {
     "name": "AllNotes",
     "icon": "notes.png",
-    "version": "v0.2.1",
+    "version": "v0.3.0",
     "image": "/assets/shots/desktop.webp",
     "w": 1260,
     "h": 800,
-    "description": "一款不用注册的原生备忘录。离线写图文、列清单、设提醒，需要时再同步。",
-    "en": "Write rich notes, make lists and set reminders offline. Sync only if you choose. No account required.",
+    "description": "MIT 开源的原生备忘录。不用注册，离线写图文、列清单、设提醒，需要时再同步。",
+    "en": "MIT-licensed native notes, lists and reminders. Work offline and sync by choice, without an account.",
     "platform": "macOS · Windows · Linux · Android · iOS Simulator",
     "tagline": "本地优先的跨平台原生备忘录",
     "taglineEn": "Local-first native notes across devices",
     "stars": 0,
     "links": {
       "repo": "https://github.com/logdns/AllNotes",
-      "download": "https://github.com/logdns/AllNotes/releases/tag/v0.2.1"
+      "download": "https://github.com/logdns/AllNotes/releases/latest"
     }
   },
   {

@@ -101,10 +101,11 @@ function Product({p,t}) {
       </div>
     </div>
     <div className="actions">
-      <a className="primary" href={notes?"#download":p.links.download}>{t.download} {p.version}{notes && (t===zh?" 预览版":" preview")}<Icon name={notes?"arrow":"out"}/></a>
+      <a className="primary" href={notes?"#download":p.links.download}>{t.download} {p.version}<Icon name={notes?"arrow":"out"}/></a>
       <a href={p.links.repo}>GitHub <Icon name="out"/></a>
       {p.links.site && <a href={p.links.site}>{t.site} <Icon name="out"/></a>}
       <a href={p.links.repo+"/releases"}>{t.release}</a>
+      {notes && <a href={p.links.repo+"/blob/"+p.version+"/LICENSE"}>MIT License</a>}
       {notes && <a href={support}><Icon name="coffee"/>Buy Me a Coffee</a>}
     </div>
     <figure><img width={p.w} height={p.h} src={p.image} alt={p.name+" · "+t.caption} fetchpriority="high"/>
