@@ -27,8 +27,8 @@ export function NotesDownloads({t,p}) {
       <a href={p.links.repo+"/blob/"+p.version+"/docs/PACKAGES.md"}>{cn?"验证签名":"Check signatures"}</a>
     </div>
     <details>
-      <summary>{cn?"桌面端如何开启开机启动和最小化？":"How do I start at login or minimize the window?"}</summary>
-      <p>{cn?"在「设置 → 启动与窗口」开启登录自动启动，可再选「自动启动时最小化」。手动打开仍显示主窗口。桌面端按 ⌘ / Ctrl + M 随时最小化。":"In Settings, enable Start at login and optionally minimize on login. Manual launches still show the window. Press ⌘ / Ctrl + M to minimize."}</p>
+      <summary>{cn?"桌面端怎样设置启动、最小化和关闭窗口？":"How do I manage startup, minimize and close?"}</summary>
+      <p>{cn?"在「设置 → 启动与窗口」开启登录自动启动，可再选「自动启动时最小化」。手动打开仍显示主窗口。按 ⌘ / Ctrl + M 最小化、W 关闭窗口、Q 退出。macOS 默认关窗后点 Dock 图标恢复。Windows 和 Linux 默认关窗退出，开启「关闭窗口后继续运行」则收至托盘，没有托盘时改为最小化。":"In Settings, enable Start at login and optionally minimize on login. Manual launches still show the window. Use ⌘ / Ctrl with M to minimize, W to close or Q to quit. On macOS, reopen from the Dock after closing. Windows and Linux quit on close by default. Enable Keep running after close to use the tray, or minimize if no tray is available."}</p>
       <img src="/assets/shots/preferences.webp" width="1260" height="800" loading="lazy" alt={cn?"检查更新与开机自动启动设置":"Update and login preferences"}/>
     </details>
     <details open><summary>{cn?"macOS 首次打不开？两种解决方法":"macOS blocked first launch? Two options"}</summary>
