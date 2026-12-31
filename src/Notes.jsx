@@ -4,12 +4,12 @@ import { downloads } from "./catalog.js";
 
 export function NotesFeatures({t}) {
   const items = t===zh ? [
-    ["随手写，随时找","写图文、列清单、插表格。按文件夹、标签或搜索结果批量置顶、移动、删除和恢复。默认简体中文，可在「设置 → 通用」切换七种语言和深浅外观。"],
-    ["只在本机提醒","点铃铛设置一次性提醒，通知不展示笔记内容。Apple 设备可自选 Spotlight 标题索引。Linux 需保持运行，Android 提醒可能延迟。"],
+    ["随手写，随时找","写图文、列清单、插表格。按文件夹、标签或搜索结果批量置顶、移动、删除和恢复。支持七种界面语言和深浅外观。Apple 设备可选 Spotlight 标题索引。"],
+    ["按周或按月提醒","点铃铛设置本机提醒。每周可多选，每月可指定日期或选月末。月提醒预排 6 次，定期打开应用续排。通知不显示笔记内容。Linux 需保持运行，Android 可能延迟。"],
     ["自己决定如何同步","默认保存在设备上。可以连接 WebDAV、S3 或同步目录；iCloud Drive 使用文件夹，桌面端的 Google Drive、Dropbox 和 MEGA 需另配 rclone 或同步目录。"],
   ] : [
-    ["Write and find","Add images, lists and tables. Pin, move or delete notes in batches. Switch from Simplified Chinese to English or five other languages in ⚙ → 通用 → 语言."],
-    ["Remind me here","One-time reminders stay on this device and hide note content. Spotlight title indexing is optional. Keep Linux running; Android delivery may be delayed."],
+    ["Write and find","Add images, lists and tables. Pin, move or delete notes in batches. Choose from seven languages in Settings. Spotlight title indexing is optional on Apple devices."],
+    ["Recurring reminders","Pick multiple days of the week, a monthly date or the last day. Open AllNotes regularly to renew the next 6 monthly alerts. Notes stay out of notifications. Keep AllNotes running on Linux. Android alerts may arrive late."],
     ["Choose your storage","Local by default. Connect WebDAV, S3 or a synced folder. Use an iCloud Drive folder, or set up rclone or a synced folder for Google Drive, Dropbox and MEGA on desktop."],
   ];
   return <section className="features">{items.map(([title,text])=><div key={title}><h2>{title}</h2><p>{text}</p></div>)}</section>;
@@ -48,7 +48,7 @@ export function NotesDownloads({t,p}) {
 export function NotesGallery({t,p}) {
   return <section className="gallery">
     <div className="section-line"><h2>{t.caption}</h2><a href={p.links.repo+"/blob/"+p.version+"/docs/GALLERY.md"}>{t.gallery} ↗</a></div>
-    <div>{[["dark","深色模式","Dark mode"],["reading","阅读","Reading"],["selection","批量管理","Manage multiple notes"],["android-list","Android 列表","Android list"],["note","iOS 编辑","iOS editor"],["android-reminder","Android 提醒","Android reminder"]].map(([file,cn,en],i)=>
+    <div>{[["dark","深色模式","Dark mode"],["reading","阅读","Reading"],["selection","批量管理","Manage multiple notes"],["android-list","Android 列表","Android list"],["note","iOS 编辑","iOS editor"],["android-reminder","Android 每周多选提醒","Android weekly reminder with multiple days selected"]].map(([file,cn,en],i)=>
       <a key={file} href={"/assets/shots/"+file+".webp"}><img width={i<3?1260:360} height="800" loading="lazy" alt={t===zh?cn:en} src={"/assets/shots/"+file+".webp"}/></a>)}</div>
   </section>;
 }
