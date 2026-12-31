@@ -20,7 +20,7 @@ export function NotesDownloads({t,p}) {
   const base=p.links.repo+"/releases/download/"+p.version+"/";
   return <section id="download">
     <h2>{t.versions} · {p.version}</h2>
-    <p>{cn?"从 0.2.1 升级请先手动下载。自 0.3.0 起，可在「设置 → 检查更新」下载并校验新版，保存后手动安装。升级前请备份笔记；同步快照没有端到端加密。":"Upgrading from 0.2.1? Download manually once. From 0.3.0, Settings → Check for updates downloads and verifies new packages. Install manually. Back up first; snapshots are not end-to-end encrypted."}</p>
+    <p>{cn?"从 v0.5.0 或更早版本升级，请先备份笔记，手动安装本版一次。此后打开「设置 → 通用 → 检查更新」，支持自动安装的桌面版点「更新并重启」即可。Android 需在系统安装器中确认。同步快照没有端到端加密。":"Back up your notes first. If you’re on v0.5.0 or earlier, install this release manually once. For future updates on supported desktops, choose Settings → General → Check for updates → Update and restart. Android asks for system confirmation. Sync snapshots are not end-to-end encrypted."}</p>
     <div className="downloads">{downloads.map(([os,file,label,english])=>
       <a key={file} href={base+"allnotes-"+p.version.slice(1)+"-"+file}><strong>{os}</strong><span>{cn?label:english} ↓</span></a>)}</div>
     <div className="actions"><a href={base+"SHA256SUMS"}>SHA256SUMS</a><a href={base+"BUILD.txt"}>BUILD.txt</a>

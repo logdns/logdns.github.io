@@ -46,7 +46,8 @@ export async function refreshProject(project, headers = {}) {
     const files = new Set(release.assets.filter(a => a.state === "uploaded").map(a => a.name));
     const names = downloads.map(([,suffix]) => "allnotes-" + tag.slice(1) + "-" + suffix);
     if (!/^v\d+\.\d+\.\d+$/.test(tag) ||
-        ![...names,"SHA256SUMS","BUILD.txt"].every(name => files.has(name))) {
+        ![...names,"SHA256SUMS","BUILD.txt","nsgo-update.yaml",
+          "allnotes-" + tag.slice(1) + "-windows-x64.exe"].every(name => files.has(name))) {
       throw new Error("Incomplete AllNotes release");
     }
   }
