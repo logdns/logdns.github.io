@@ -4,11 +4,11 @@ import { downloads } from "./catalog.js";
 
 export function NotesFeatures({t}) {
   const items = t===zh ? [
-    ["随手写，随时找","在同一篇笔记里插入图片、清单、引用和表格。按文件夹、标签或搜索结果批量置顶、移动和删除，也能在「最近删除」中批量恢复。"],
+    ["随手写，随时找","写图文、列清单、插表格。按文件夹、标签或搜索结果批量置顶、移动、删除和恢复。默认简体中文，可在「设置 → 通用」切换七种语言和深浅外观。"],
     ["只在本机提醒","点铃铛设置一次性提醒，通知不展示笔记内容。Apple 设备可自选 Spotlight 标题索引。Linux 需保持运行，Android 提醒可能延迟。"],
     ["自己决定如何同步","默认保存在设备上。可以连接 WebDAV、S3 或同步目录；iCloud Drive 使用文件夹，桌面端的 Google Drive、Dropbox 和 MEGA 需另配 rclone 或同步目录。"],
   ] : [
-    ["Write and find","Mix photos, checklists, quotes and tables. Select notes by folder, tag or search result to pin, move, delete or restore them in batches."],
+    ["Write and find","Add images, lists and tables. Pin, move or delete notes in batches. Switch from Simplified Chinese to English or five other languages in ⚙ → 通用 → 语言."],
     ["Remind me here","One-time reminders stay on this device and hide note content. Spotlight title indexing is optional. Keep Linux running; Android delivery may be delayed."],
     ["Choose your storage","Local by default. Connect WebDAV, S3 or a synced folder. Use an iCloud Drive folder, or set up rclone or a synced folder for Google Drive, Dropbox and MEGA on desktop."],
   ];
@@ -29,7 +29,7 @@ export function NotesDownloads({t,p}) {
     <details>
       <summary>{cn?"桌面端怎样设置启动、最小化和关闭窗口？":"How do I manage startup, minimize and close?"}</summary>
       <p>{cn?"在「设置 → 通用 → 启动与窗口」开启登录自动启动，可再选「自动启动时最小化」。手动打开仍显示主窗口。按 ⌘ / Ctrl + M 最小化、W 关闭窗口、Q 退出。macOS 默认关窗后点 Dock 图标恢复。Windows 和 Linux 默认关窗退出，开启「关闭窗口后继续运行」则收至托盘，没有托盘时改为最小化。":"In Settings → General, enable Start at login and optionally minimize on login. Manual launches still show the window. Use ⌘ / Ctrl with M to minimize, W to close or Q to quit. On macOS, reopen from the Dock after closing. Windows and Linux quit on close by default. Enable Keep running after close to use the tray, or minimize if no tray is available."}</p>
-      <img src="/assets/shots/preferences.webp" width="1260" height="800" loading="lazy" alt={cn?"检查更新与开机自动启动设置":"Update and login preferences"}/>
+      <img src="/assets/shots/preferences.webp" width="1260" height="800" loading="lazy" alt={cn?"语言、外观、检查更新与开机自动启动设置":"Language, appearance, update and login preferences"}/>
     </details>
     <details open><summary>{cn?"macOS 首次打不开？两种解决方法":"macOS blocked first launch? Two options"}</summary>
       {cn?<><p>仅适用于官方 DMG、校验通过且提示无法验证开发者的情况。当前使用临时签名，未经公证。把应用拖到「应用程序」并尝试启动一次。</p>
