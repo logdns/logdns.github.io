@@ -22,6 +22,8 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false }
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.jsx");
   const pages = [{ path: "/", title: homeTitle }, { path: "/packages/", title: "软件下载 · Packages · 小沨网络" },
+    {path:"/allnotes/rclone/", title:"AllNotes 同步与备份图解 · rclone · 小沨网络",
+      p:{description:"图解 AllNotes 同步设置、Google Drive 与 Dropbox 登录、WebDAV、S3 和备份恢复。通过本地 rclone 练习验证读写。", image:"/assets/sync/practice.webp"}},
     ...catalog.map(p => ({ path: p.path, title: p.name + " · " + p.tagline + " · 小沨网络", p }))];
   for (const { path, title, p } of pages) {
     const body = renderToString(createElement(App, { path, snapshot }));

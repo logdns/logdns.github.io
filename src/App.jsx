@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { catalog, pageFor, github, blog, support, refreshProject } from "./catalog.js";
 import { zh, en } from "./i18n.js";
+import SyncGuide from "./SyncGuide.jsx";
 import { NotesDownloads, NotesGallery, NotesFeatures } from "./Notes.jsx";
 
 const paths = {
@@ -104,6 +105,7 @@ function Product({p,t}) {
       <a href={p.links.repo}>GitHub <Icon name="out"/></a>
       {p.links.site && <a href={p.links.site}>{t.site} <Icon name="out"/></a>}
       <a href={p.links.repo+"/releases"}>{t.release}</a>
+      {notes && <a href="/allnotes/rclone/">{t===zh?"同步与备份图解":"Sync & backup guide"}</a>}
       {notes && <a href={p.links.repo+"/blob/"+p.version+"/LICENSE"}>MIT License</a>}
       {notes && <a href={support}><Icon name="coffee"/>Buy Me a Coffee</a>}
     </div>
@@ -149,6 +151,7 @@ export default function App({ path, snapshot }) {
     <a className="skip" href="#content">{t.skip}</a>
     <Header t={t} page={page} settings={settings} update={update}/>
     <main>{page.home ? <Home t={t} projects={projects} theme={settings.theme}/> :
+      page.guide ? <SyncGuide cn={t===zh}/> :
       page.project ? <Product p={projects.find(p=>p.name===page.project.name)} t={t}/> :
       <Packages projects={projects} t={t} onRefresh={refresh} message={message}/>}
     </main>

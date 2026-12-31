@@ -1,0 +1,37 @@
+.guide { padding-block:2rem 4rem; overflow-wrap:anywhere }
+.guide h1 { font-size:clamp(2rem,4vw,3.5rem); margin:.8rem 0 1rem }
+.guide-lead { font-size:1.12rem; max-width:46rem; color:var(--muted); line-height:1.8 }
+.guide-grid { display:grid; grid-template-columns:13rem minmax(0,1fr); gap:clamp(2rem,5vw,5rem); margin-top:2.5rem }
+.guide-grid aside { display:grid; align-self:start; position:sticky; top:1rem; max-height:calc(100dvh - 2rem); overflow:auto; font-size:.95rem; border-left:2px solid var(--line); padding-left:1rem }
+.guide-grid aside strong { margin-block:.3rem .6rem }
+.guide-grid aside a { color:var(--muted); padding-block:.45rem }
+.guide-grid a { color:var(--action); font-weight:550; text-underline-offset:.2em }
+.guide-grid a:hover { text-decoration:underline; color:var(--ink) }
+.guide-grid section { padding-block:2.5rem; border-bottom:1px solid var(--line); scroll-margin-top:.5rem }
+.guide-grid h2 { font-size:clamp(1.4rem,2.1vw,1.85rem); margin-bottom:1rem }
+.guide-grid h3 { font-size:1rem; margin-top:1.5rem }
+.guide-grid p,.guide-grid li { margin-bottom:1rem; line-height:1.8 }
+.guide-grid ol { padding-left:1.35rem; margin-bottom:0 }
+.guide-grid li::marker { color:var(--action); font-weight:650 }
+.guide-grid pre { white-space:pre-wrap; font-size:.92rem; line-height:1.7; padding:1rem; background:var(--wash); border-radius:.65rem }
+.guide-start { background:var(--wash); padding:clamp(1.25rem,3vw,2rem); border-radius:1rem; border-top:4px solid #efb734 }
+.guide-method { display:grid; grid-template-columns:minmax(0,1fr) 39%; align-items:start; gap:clamp(1.5rem,3vw,3rem) }
+.guide-grid figure { padding:0; background:none; margin:0; max-width:26rem; justify-self:center }
+.guide-grid figure img { display:block; width:100%; height:auto; border:1px solid var(--line); box-shadow:none; cursor:zoom-in }
+.guide-grid figcaption { margin-top:.6rem; line-height:1.5 }
+.guide-proof { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin:1.5rem 0 }
+.guide-grid details { padding:.65rem 0 }
+.guide-grid details:last-of-type { margin-bottom:1.5rem }
+@media(max-width:65rem){
+  .guide-grid { grid-template-columns:minmax(0,1fr); margin-top:1.5rem; gap:1.5rem }
+  .guide-grid aside { position:static; max-height:none; border:0; padding:0; display:flex; flex-wrap:wrap; gap:0 1.25rem }
+  .guide-grid aside strong { width:100%; margin:0 }
+  .guide-grid aside a { min-height:44px; display:inline-flex; align-items:center; color:var(--action) }
+}
+@media(max-width:43rem){
+  .guide { padding-top:1rem }
+  .guide-method,.guide-proof { grid-template-columns:minmax(0,1fr); gap:1rem }
+  .guide-grid section { padding-block:2rem }
+  .guide-grid aside { gap:0 1rem }
+  .guide-lead { font-size:1rem }
+}

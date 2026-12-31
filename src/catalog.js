@@ -28,7 +28,7 @@ export const github = "https://github.com/logdns";
 export function pageFor(path) {
   const page = path.replace(/(index\.html)?\/?$/, "").toLowerCase();
   const project = catalog.find(item => [item.path, ...item.aliases].some(route => route.toLowerCase() === page + "/"));
-  return { project, packages: page === "/packages", home: !page };
+  return { project, guide: page === "/allnotes/rclone", packages: page === "/packages", home: !page };
 }
 
 export async function refreshProject(project, headers = {}) {

@@ -6,11 +6,11 @@ export function NotesFeatures({t}) {
   const items = t===zh ? [
     ["随手写，随时找","写图文、列清单、插表格。按文件夹、标签或搜索结果批量置顶、移动、删除和恢复。支持七种界面语言和深浅外观。Apple 设备可选 Spotlight 标题索引。"],
     ["按周或按月提醒","点铃铛设置本机提醒。每周可多选，每月可指定日期或选月末。月提醒预排 6 次，定期打开应用续排。通知不显示笔记内容。Linux 需保持运行，Android 可能延迟。"],
-    ["自己决定如何同步","默认保存在设备上。可以连接 WebDAV、S3 或同步目录；iCloud Drive 使用文件夹，桌面端的 Google Drive、Dropbox 和 MEGA 需另配 rclone 或同步目录。"],
+    ["自己决定如何同步","默认仅本机，可用 WebDAV、S3 或同步目录（含 iCloud Drive）。桌面安装 rclone 后可登录 Google Drive、Dropbox 或使用 MEGA 等已有远端。支持手动备份和导入副本。"],
   ] : [
     ["Write and find","Add images, lists and tables. Pin, move or delete notes in batches. Choose from seven languages in Settings. Spotlight title indexing is optional on Apple devices."],
     ["Recurring reminders","Pick multiple days of the week, a monthly date or the last day. Open AllNotes regularly to renew the next 6 monthly alerts. Notes stay out of notifications. Keep AllNotes running on Linux. Android alerts may arrive late."],
-    ["Choose your storage","Local by default. Connect WebDAV, S3 or a synced folder. Use an iCloud Drive folder, or set up rclone or a synced folder for Google Drive, Dropbox and MEGA on desktop."],
+    ["Choose your storage","Use WebDAV, S3 or a synced folder including iCloud Drive. With rclone on desktop, sign in to Google Drive or Dropbox or use an existing remote like MEGA. Create backups and import copies."],
   ];
   return <section className="features">{items.map(([title,text])=><div key={title}><h2>{title}</h2><p>{text}</p></div>)}</section>;
 }

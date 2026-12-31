@@ -1,6 +1,6 @@
 # 小沨网络
 
-[2sb.org](https://2sb.org/) · [软件下载](https://2sb.org/packages/) · [心爱的](https://www.xinai.de/) · [AllNotes](https://2sb.org/allnotes/) · [Buy Me a Coffee](https://buymeacoffee.com/logdns)
+[2sb.org](https://2sb.org/) · [软件下载](https://2sb.org/packages/) · [心爱的](https://www.xinai.de/) · [AllNotes](https://2sb.org/allnotes/) · [同步与备份图解](https://2sb.org/allnotes/rclone/) · [Buy Me a Coffee](https://buymeacoffee.com/logdns)
 
 独立软件作品与下载。首页按编辑顺序展示 imyemail、newtofile、Win-XinAi-De-Tools、AllNotes、downmygo 和 Velarouter。各项目授权以对应仓库为准。
 

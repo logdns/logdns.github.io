@@ -11,7 +11,7 @@ const destinations = {
   Velarouter: "https://2sb.org/Velarouter/",
 };
 assert.deepEqual(catalog.map(p=>p.name), Object.keys(destinations));
-const routes = ["/", "/packages/", ...catalog.flatMap(p=>[p.path, ...p.aliases])];
+const routes = ["/", "/packages/", "/allnotes/rclone/", ...catalog.flatMap(p=>[p.path, ...p.aliases])];
 assert.equal(new Set(routes).size, routes.length);
 for (const path of routes) {
   const html = await readFile("dist"+path+"index.html","utf8");
@@ -49,7 +49,13 @@ for (const path of routes) {
       assert.ok(target.includes('id="'+fragment+'"'), path+" → "+url);
     }
   }
-  if (/allnotes/i.test(path)) {
+  if (page.guide) {
+    assert.ok(pageFor("/allnotes/rclone").guide);
+    assert.ok(html.includes('rel="canonical" href="https://2sb.org/allnotes/rclone/"'));
+    for (const key of ["local","folder","icloud","webdav","s3","google","dropbox","mega","rclone","remote","backup","practice","practice-result","practice-backup"])
+      assert.ok(html.includes('src="/assets/sync/'+key+'.webp"'), key);
+  } else if (/allnotes/i.test(path)) {
+    assert.ok(html.includes('href="/allnotes/rclone/"'));
     assert.equal(pageFor(path.slice(0,-1)).project.name,"AllNotes");
     assert.ok(html.includes('rel="canonical" href="https://2sb.org/allnotes/"'));
     assert.ok(html.includes("iOS Simulator") && html.includes("WebDAV"));
